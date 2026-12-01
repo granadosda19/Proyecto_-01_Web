@@ -62,6 +62,34 @@ class User extends Authenticatable
      */
     public function TieneRol(string $NombreRol): bool
     {
-        return $this->Rol && $this->Rol->nombre === $NombreRol;
+        if (!$this->Rol) {
+            return false;
+        }
+
+        $RolActual = $this->Rol->nombre;
+
+        // Equivalencia entre 'admin' y 'administrador'
+        if (($NombreRol === 'admin' || $NombreRol === 'administrador') &&
+            ($RolActual === 'admin' || $RolActual === 'administrador')) {
+            return true;
+        }
+
+        return $RolActual === $NombreRol;
+    }
+
+    /**
+     * Verificar si el usuario posee alguno de los roles indicados.
+     *
+     * @param  array<string>  $ListaRoles
+     */
+    public function TieneAlgunRol(array $ListaRoles): bool
+    {
+        foreach ($ListaRoles as $RolABuscar) {
+            if ($this->TieneRol($RolABuscar)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
