@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\AreaSeccionControlador;
 use App\Http\Controllers\AutenticacionControlador;
+use App\Http\Controllers\EtapaProductivaControlador;
+use App\Http\Controllers\UnidadProductivaControlador;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -55,6 +58,31 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
                 'mensaje' => 'Recurso eliminado exitosamente.',
             ]);
         })->middleware('permiso.operacion');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Módulo de Áreas, Etapas y Unidades Productivas (Persona 4)
+    |--------------------------------------------------------------------------
+    */
+
+    // Consultas (disponibles para administrador, operador y consultor)
+    Route::get('/secciones/{id}/areas', [AreaSeccionControlador::class, 'ConsultarAreasSeccion']);
+    Route::get('/etapas-productivas', [EtapaProductivaControlador::class, 'ListarEtapasProductivas']);
+    Route::get('/etapas-productivas/{id}/secciones', [EtapaProductivaControlador::class, 'ListarSeccionesPorEtapa']);
+    Route::get('/unidades-productivas', [UnidadProductivaControlador::class, 'ListarUnidadesProductivas']);
+    Route::get('/unidades-productivas/{id}/etapa-actual', [UnidadProductivaControlador::class, 'ConsultarEtapaActual']);
+    Route::get('/unidades-productivas/{id}/historial', [UnidadProductivaControlador::class, 'ConsultarHistorialEtapas']);
+
+    // Operaciones de escritura (administrador y operador)
+    Route::middleware(['permiso.operacion'])->group(function () {
+        Route::patch('/secciones/{id}/areas', [AreaSeccionControlador::class, 'ActualizarAreasSeccion']);
+
+        Route::post('/etapas-productivas', [EtapaProductivaControlador::class, 'RegistrarEtapaProductiva']);
+        Route::match(['put', 'patch'], '/etapas-productivas/{id}', [EtapaProductivaControlador::class, 'ActualizarEtapaProductiva']);
+
+        Route::post('/unidades-productivas', [UnidadProductivaControlador::class, 'RegistrarUnidadProductiva']);
+        Route::patch('/unidades-productivas/{id}/etapa', [UnidadProductivaControlador::class, 'CambiarEtapaUnidadProductiva']);
     });
 
     // Compatibilidad
