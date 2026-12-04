@@ -1,0 +1,11 @@
+meta {
+  name: Consultar Finca
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/fincas/{{finca_id}}
+  body: none
+  auth: inherit
+}

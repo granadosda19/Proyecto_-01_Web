@@ -1,0 +1,15 @@
+meta {
+  name: Reporte Areas por Lote
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/reportes/areas-por-lote?finca_id={{finca_id}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  finca_id: {{finca_id}}
+}

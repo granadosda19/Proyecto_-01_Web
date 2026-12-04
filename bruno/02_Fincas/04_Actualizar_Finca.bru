@@ -1,0 +1,20 @@
+meta {
+  name: Actualizar Finca
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/fincas/{{finca_id}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Finca Los Pinos Actualizada",
+    "ubicacion": "Pital de San Carlos, Alajuela",
+    "area_total_hectareas": 210.00,
+    "estado": "activa"
+  }
+}

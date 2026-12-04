@@ -1,0 +1,24 @@
+meta {
+  name: Ingresar como Consultor
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/autenticacion/ingresar
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email_consultor}}",
+    "password": "{{password_consultor}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.datos && res.body.datos.token) {
+    bru.setEnvVar("token", res.body.datos.token);
+  }
+}

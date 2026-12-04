@@ -1,0 +1,11 @@
+meta {
+  name: Listar Lotes de Finca
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/fincas/{{finca_id}}/lotes
+  body: none
+  auth: inherit
+}

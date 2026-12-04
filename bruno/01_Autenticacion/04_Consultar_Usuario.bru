@@ -1,0 +1,11 @@
+meta {
+  name: Consultar Usuario Autenticado
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/autenticacion/usuario
+  body: none
+  auth: inherit
+}

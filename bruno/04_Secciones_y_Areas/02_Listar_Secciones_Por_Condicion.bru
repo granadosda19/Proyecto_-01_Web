@@ -1,0 +1,15 @@
+meta {
+  name: Listar Secciones por Condicion
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/secciones?condicion=en_produccion
+  body: none
+  auth: inherit
+}
+
+params:query {
+  condicion: en_produccion
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Actualizar Distribucion de Areas
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{base_url}}/secciones/{{seccion_id}}/areas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "area_sin_preparar": 2.00,
+    "area_preparada": 3.00,
+    "area_sembrada": 18.00,
+    "area_disponible": 2.00
+  }
+}

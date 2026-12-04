@@ -1,0 +1,20 @@
+meta {
+  name: Actualizar Etapa Productiva
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/etapas-productivas/{{etapa_id}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Desarrollo vegetativo",
+    "descripcion": "Crecimiento vegetativo con fertilizacion foliar balanceada.",
+    "orden_secuencial": 3,
+    "activo": true
+  }
+}

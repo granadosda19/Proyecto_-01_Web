@@ -1,0 +1,11 @@
+meta {
+  name: Listar Secciones de Lote
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/lotes/{{lote_id}}/secciones
+  body: none
+  auth: inherit
+}

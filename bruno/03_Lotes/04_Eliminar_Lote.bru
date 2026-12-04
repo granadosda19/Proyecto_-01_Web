@@ -1,0 +1,11 @@
+meta {
+  name: Eliminar Lote (SoftDelete)
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/lotes/{{lote_id}}
+  body: none
+  auth: inherit
+}

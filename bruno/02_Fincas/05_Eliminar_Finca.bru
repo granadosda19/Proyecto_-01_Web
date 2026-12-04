@@ -1,0 +1,11 @@
+meta {
+  name: Eliminar Finca (SoftDelete)
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{base_url}}/fincas/{{finca_id}}
+  body: none
+  auth: inherit
+}

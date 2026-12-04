@@ -1,0 +1,11 @@
+meta {
+  name: Consultar Etapa Actual
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/unidades-productivas/{{unidad_productiva_id}}/etapa-actual
+  body: none
+  auth: inherit
+}
