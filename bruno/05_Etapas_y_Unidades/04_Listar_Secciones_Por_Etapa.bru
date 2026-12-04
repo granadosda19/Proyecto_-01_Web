@@ -1,0 +1,11 @@
+meta {
+  name: Listar Secciones en una Etapa
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/etapas-productivas/{{etapa_id}}/secciones
+  body: none
+  auth: inherit
+}

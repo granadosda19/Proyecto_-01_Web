@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "API Produccion de Pina",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

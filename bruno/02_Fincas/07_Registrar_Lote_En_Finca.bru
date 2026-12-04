@@ -1,0 +1,26 @@
+meta {
+  name: Registrar Lote en Finca
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/fincas/{{finca_id}}/lotes
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "codigo": "LOT-003",
+    "nombre": "Lote Este - Bloque C",
+    "area_total_hectareas": 35.00,
+    "estado": "activo"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.datos && res.body.datos.id) {
+    bru.setEnvVar("lote_id", String(res.body.datos.id));
+  }
+}

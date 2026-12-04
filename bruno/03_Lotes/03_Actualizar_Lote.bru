@@ -1,0 +1,19 @@
+meta {
+  name: Actualizar Lote
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/lotes/{{lote_id}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Lote Norte - Bloque A Renovado",
+    "area_total_hectareas": 60.00,
+    "estado": "activo"
+  }
+}

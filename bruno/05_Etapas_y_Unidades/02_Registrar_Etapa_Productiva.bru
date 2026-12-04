@@ -1,0 +1,20 @@
+meta {
+  name: Registrar Etapa Productiva
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/etapas-productivas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Postcosecha y empaque",
+    "descripcion": "Clasificacion y empaque de fruta cosechada.",
+    "orden_secuencial": 10,
+    "activo": true
+  }
+}

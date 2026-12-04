@@ -1,0 +1,11 @@
+meta {
+  name: Consultar Seccion
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/secciones/{{seccion_id}}
+  body: none
+  auth: inherit
+}
