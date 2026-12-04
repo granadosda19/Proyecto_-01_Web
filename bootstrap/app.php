@@ -19,7 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'rol' => \App\Http\Middleware\VerificarRol::class,
+            'permiso.operacion' => \App\Http\Middleware\VerificarPermisoOperacion::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Manejador global para respuestas JSON consistentes en la API
