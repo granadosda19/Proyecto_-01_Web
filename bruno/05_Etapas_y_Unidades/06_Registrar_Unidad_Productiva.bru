@@ -1,0 +1,27 @@
+meta {
+  name: Registrar Unidad Productiva
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/unidades-productivas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "seccion_id": 1,
+    "codigo": "UP-002",
+    "area_hectareas": 3.00,
+    "fecha_siembra": "2026-10-15",
+    "estado": "activa"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.datos && res.body.datos.id) {
+    bru.setEnvVar("unidad_productiva_id", String(res.body.datos.id));
+  }
+}

@@ -3,10 +3,11 @@
 use App\Http\Controllers\AreaSeccionControlador;
 use App\Http\Controllers\AutenticacionControlador;
 use App\Http\Controllers\EtapaProductivaControlador;
-use App\Http\Controllers\UnidadProductivaControlador;
 use App\Http\Controllers\FincaControlador;
 use App\Http\Controllers\LoteControlador;
+use App\Http\Controllers\ReporteControlador;
 use App\Http\Controllers\SeccionControlador;
+use App\Http\Controllers\UnidadProductivaControlador;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -87,6 +88,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('/unidades-productivas', [UnidadProductivaControlador::class, 'RegistrarUnidadProductiva']);
         Route::patch('/unidades-productivas/{id}/etapa', [UnidadProductivaControlador::class, 'CambiarEtapaUnidadProductiva']);
     });
+
     // Módulo de Estructura Física: Fincas, Lotes y Secciones (Persona 3)
     Route::middleware(['permiso.operacion'])->group(function () {
         // Fincas
@@ -113,6 +115,23 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('/secciones/{id}', [SeccionControlador::class, 'ConsultarSeccion']);
         Route::match(['put', 'patch'], '/secciones/{id}', [SeccionControlador::class, 'ActualizarSeccion']);
         Route::delete('/secciones/{id}', [SeccionControlador::class, 'EliminarSeccion']);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Módulo de Reportes y Resumen Productivo (Persona 5)
+    |--------------------------------------------------------------------------
+    */
+    Route::middleware(['permiso.operacion'])->group(function () {
+        Route::get('/fincas/{id}/resumen', [ReporteControlador::class, 'ObtenerResumenFinca']);
+
+        Route::prefix('reportes')->group(function () {
+            Route::get('/areas-por-finca', [ReporteControlador::class, 'ObtenerAreasPorFinca']);
+            Route::get('/areas-por-lote', [ReporteControlador::class, 'ObtenerAreasPorLote']);
+            Route::get('/areas-por-seccion', [ReporteControlador::class, 'ObtenerAreasPorSeccion']);
+            Route::get('/totales', [ReporteControlador::class, 'ObtenerTotalesGenerales']);
+            Route::get('/produccion-por-etapa', [ReporteControlador::class, 'ObtenerProduccionPorEtapa']);
+        });
     });
 
     // Compatibilidad

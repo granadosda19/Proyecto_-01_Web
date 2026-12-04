@@ -1,0 +1,11 @@
+meta {
+  name: Consultar Areas de Lote
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/lotes/{{lote_id}}/areas
+  body: none
+  auth: inherit
+}

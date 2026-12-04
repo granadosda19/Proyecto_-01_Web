@@ -1,0 +1,11 @@
+meta {
+  name: Eliminar Seccion (SoftDelete)
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{base_url}}/secciones/{{seccion_id}}
+  body: none
+  auth: inherit
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Cerrar Sesion
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/autenticacion/salir
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("token", "");
+  }
+}

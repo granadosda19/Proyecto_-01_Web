@@ -1,0 +1,27 @@
+meta {
+  name: Registrar Seccion
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/secciones
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "lote_id": 1,
+    "codigo": "SEC-003",
+    "nombre": "Seccion A3 Nueva Siembra",
+    "area_total_hectareas": 12.00,
+    "estado_utilizacion": "disponible"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.datos && res.body.datos.id) {
+    bru.setEnvVar("seccion_id", String(res.body.datos.id));
+  }
+}

@@ -1,0 +1,11 @@
+meta {
+  name: Consultar Historial de Etapas
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{base_url}}/unidades-productivas/{{unidad_productiva_id}}/historial
+  body: none
+  auth: inherit
+}
